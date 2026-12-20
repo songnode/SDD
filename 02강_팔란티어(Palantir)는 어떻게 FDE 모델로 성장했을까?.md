@@ -213,6 +213,8 @@ FDE가 이러한 차이를 파악하고 공통적으로 재사용할 수 있는 
 
 **핵심은 AI Agent에게 데이터만 제공하는 것이 아니라, 그 데이터가 조직에서 어떤 의미를 갖는지 함께 제공해야 한다는 것입니다.**
 
+https://blog.deskroom.so/platform/deskroom-supports-ontology-for-ai-driven-decision-making
+
 ### 3.2 사례 2. 아폴로(Apollo): 소프트웨어 배포 업무의 제품화
 
 #### 문제 상황
