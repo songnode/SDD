@@ -245,7 +245,7 @@ git switch -c feature/sdd-3-file-lab
 기존 작업 중인 파일이 있다면 커밋하거나 별도로 보관한 후 진행합니다.
 ## 4. 3-File System 실습용 파일 구성
 ### 4.1 실습 파일 구조
-이번 실습에서는 GitHub Copilot의 Prompt Files 기능을 활용합니다. VS Code 공식 문서 기준 Prompt Files는 Local harness에서만 실행되며, Local harness는 2027년 2월 제거 예정입니다. 실습 전에 사용 중인 VS Code와 Copilot 환경에서 프롬프트 실행이 가능한지 확인하세요.
+이번 실습은 GitHub Copilot Prompt Files와 프로젝트 공통 지침 파일을 함께 사용합니다. 현재 VS Code 공식 문서 기준 Prompt Files는 Local harness에서만 실행되고, Local harness는 2027년 2월 제거 예정입니다. 따라서 교육 전에 사용할 VS Code 버전과 Agent harness를 확인합니다.
 
 원형 3-File System의 세 가지 프롬프트를 VS Code 환경에서 사용할 수 있도록 .prompt.md 형식으로 구성합니다.
 
@@ -255,6 +255,7 @@ git switch -c feature/sdd-3-file-lab
 project-root/
 │
 ├── .github/
+│   ├── copilot-instructions.md  # 프로젝트 공통 지침
 │   └── prompts/
 │       ├── create-prd.prompt.md
 │       ├── generate-tasks.prompt.md
@@ -275,9 +276,12 @@ project-root/
 | create-prd.prompt.md | PRD 생성 지침 |
 | generate-tasks.prompt.md | Parent Task와 Subtask 생성 지침 |
 | process-task-list.prompt.md | Subtask 실행 및 검토 지침 |
+| `.github/copilot-instructions.md` | 프로젝트 공통 지침 |
 | tasks/prd-todo-list.md | 생성된 PRD |
 | tasks/tasks-todo-list.md | 생성된 Task List |
-`.github/prompts/`는 프롬프트 파일을 저장하는 디렉터리입니다.
+`.github/copilot-instructions.md`는 Copilot이 프로젝트 전반에서 참고할 공통 지침 파일입니다.
+
+`.github/prompts/`는 `/create-prd`처럼 필요할 때 호출하는 Prompt Files를 저장하는 디렉터리입니다.
 
 `tasks/`는 실제 생성되는 PRD와 Task List를 저장하는 디렉터리입니다.
 ### 4.2 폴더와 파일 생성
@@ -290,7 +294,10 @@ New-Item -ItemType Directory -Force tasks
 ```
 
 
-프롬프트 파일을 생성합니다.
+Copilot 공통 지침 파일과 프롬프트 파일을 생성합니다.
+```powershell
+New-Item -ItemType File .github/copilot-instructions.md
+```
 ```powershell
 New-Item -ItemType File .github/prompts/create-prd.prompt.md
 ```
@@ -303,8 +310,40 @@ New-Item -ItemType File .github/prompts/process-task-list.prompt.md
 
 
 이미 파일이 존재한다면 새로 만들지 말고 기존 파일을 편집합니다.
-### 4.3 GitHub Copilot Prompt Files 확인
-VS Code에서 GitHub Copilot Chat을 엽니다.
+
+#### `.github/copilot-instructions.md` 예시 내용
+
+이 파일에는 저장소 전체에 적용할 짧고 확인 가능한 지침을 작성합니다. 아래 예시를 프로젝트 구조와 `package.json`에 맞게 조정합니다. 이 실습에서는 해당 파일을 필수 산출물로 관리합니다.
+
+```markdown
+# 프로젝트 공통 지침
+
+## 프로젝트 구조
+- 기존 Next.js 프로젝트의 디렉터리와 라우팅 방식을 먼저 확인하고 그대로 따릅니다.
+- 변경 전에 관련 코드와 `package.json`의 스크립트를 확인합니다.
+
+## 구현 원칙
+- 승인된 PRD와 현재 Subtask 범위에 맞춰 구현합니다.
+- 이미 설치된 라이브러리와 프로젝트 코딩 스타일을 우선 사용합니다.
+- 브라우저 전용 API인 `localStorage`는 서버 렌더링 중 실행하지 않습니다.
+
+## 검증
+- 실제로 정의된 테스트, 타입 검사, 린트, 빌드 명령만 실행합니다.
+- 실행하지 않은 검증은 통과로 보고하지 않고 미실행 사유를 기록합니다.
+```
+
+이 내용은 예시입니다. 프로젝트에서 확인하지 않은 프레임워크 설정이나 명령을 사실처럼 적지 않습니다.
+
+#### Prompt Files와의 역할 구분
+
+`copilot-instructions.md`에는 프로젝트 공통 규칙을 두고, Prompt Files에는 PRD 작성·작업 분해·Subtask 구현처럼 호출할 때마다 수행할 절차를 둡니다. 공통 지침은 `/` 명령으로 실행하는 프롬프트가 아닙니다.
+
+### 4.3 Copilot 설정 및 Prompt Files 확인
+VS Code에서 실습 프로젝트 루트를 엽니다. Copilot Chat에서 사용할 Agent harness를 확인합니다. 현재 VS Code 공식 문서 기준 Prompt Files는 Local harness에서만 실행되며, 이 실습의 `/create-prd`, `/generate-tasks`, `/process-task-list` 명령을 사용하려면 Local harness를 선택해야 합니다. Copilot harness는 `.github/copilot-instructions.md`를 읽을 수 있지만 Prompt Files의 슬래시 명령은 실행하지 않습니다. Local harness는 2027년 2월 제거 예정이므로, 이후에는 프롬프트 절차를 Agent Skill 등 지원되는 방식으로 옮겨야 합니다.
+
+먼저 `.github/copilot-instructions.md`가 프로젝트 루트 기준 정확한 위치에 있는지 확인합니다. VS Code의 **Chat: Open Customizations**에서 Instructions 항목을 확인할 수 있습니다. 프로젝트 공통 지침이 새 대화에서도 적용되는지 간단한 요청으로 점검합니다.
+
+그다음 GitHub Copilot Chat을 엽니다.
 
 채팅 입력창에 /를 입력하면 등록된 Prompt Files를 확인할 수 있습니다.
 
@@ -321,7 +360,9 @@ VS Code에서 GitHub Copilot Chat을 엽니다.
 
 
 표시되지 않는 경우 다음 사항을 확인합니다.
-- [ ] 파일이 .github/prompts/ 폴더에 있는가?
+- [ ] `.github/copilot-instructions.md`가 프로젝트 루트 아래에 있는가?
+- [ ] 파일에 프로젝트 공통 지침이 Markdown으로 작성되어 있는가?
+- [ ] Prompt Files가 `.github/prompts/` 폴더에 있는가?
 - [ ] 파일 확장자가 .prompt.md인가?
 - [ ] VS Code에서 프로젝트 루트를 열었는가?
 - [ ] GitHub Copilot Chat을 사용할 수 있는가?
@@ -1438,10 +1479,12 @@ git commit -m "feat: implement todo list with 3-file system"
 
 ## 12. 실습 최종 체크리스트
 ### 12.1 3-File System 구성
+- [ ] `.github/copilot-instructions.md` 작성 및 공통 지침 확인
 - [ ] create-prd.prompt.md 작성
 - [ ] generate-tasks.prompt.md 작성
 - [ ] process-task-list.prompt.md 작성
 - [ ] VS Code에서 세 가지 Prompt Files 인식 확인
+- [ ] Copilot 공통 지침이 새 대화에 적용되는지 확인
 ### 12.2 PRD 작성
 - [ ] Todo List 요구사항 입력
 - [ ] AI 명확화 질문에 답변
@@ -1541,7 +1584,9 @@ OpenSpec은 기존 프로젝트의 변경사항을 명세와 제안 중심으로
 - [snarktank/ai-dev-tasks](https://github.com/snarktank/ai-dev-tasks)
 - [ThomasRohde/ai-dev-tasks](https://github.com/ThomasRohde/ai-dev-tasks)
 - [VS Code Prompt Files 문서](https://code.visualstudio.com/docs/agent-customization/prompt-files)
+- [VS Code custom instructions 문서](https://code.visualstudio.com/docs/agent-customization/custom-instructions)
 - [GitHub Copilot Prompt Files 문서](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files)
+- [GitHub Copilot 저장소 지침 문서](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
 - [Next.js 문서](https://nextjs.org/docs)
 - [Vitest 문서](https://vitest.dev/guide/)
 - [Playwright 문서](https://playwright.dev/docs/intro)
