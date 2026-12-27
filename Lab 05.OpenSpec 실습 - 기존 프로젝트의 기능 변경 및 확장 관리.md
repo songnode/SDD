@@ -760,8 +760,6 @@ Design에는 다음 내용을 포함할 수 있습니다.
 **실습 프롬프트**
 
 ```text
-/openspec-update-change
-
 작성된 변경 Proposal과 Delta Spec을 기반으로
 기술적인 구현 설계(Design)를 작성해 주세요.
 
