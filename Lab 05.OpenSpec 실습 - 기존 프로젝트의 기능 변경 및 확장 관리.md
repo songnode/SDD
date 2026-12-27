@@ -562,6 +562,8 @@ openspec/
 사용자의 새로운 요구사항은 다음과 같습니다.
 
 ```text
+/openspce-explore
+
 Todo를 관리할 때 마감일과 우선순위를 설정할 수 있으면 좋겠습니다.
 
 마감일이 가까운 업무와 중요한 업무를
@@ -596,6 +598,8 @@ $openspec-propose
 **실습 프롬프트**
 
 ```text
+/openspec-propose
+
 기존 Todo List 프로젝트에 다음 기능을 추가하려고 합니다.
 
 1. Todo 마감일 설정
@@ -756,6 +760,8 @@ Design에는 다음 내용을 포함할 수 있습니다.
 **실습 프롬프트**
 
 ```text
+/openspec-update-change
+
 작성된 변경 Proposal과 Delta Spec을 기반으로
 기술적인 구현 설계(Design)를 작성해 주세요.
 
