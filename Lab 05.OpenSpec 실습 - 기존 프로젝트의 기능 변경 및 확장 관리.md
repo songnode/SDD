@@ -869,6 +869,8 @@ Codex에서는 설치된 Skill에 맞춰 `$openspec-apply`를 사용할 수 있�
 **실습 프롬프트**
 
 ```text
+/openspec-apply-change
+
 승인된 OpenSpec 변경 명세를 기준으로
 Todo 마감일 및 우선순위 기능을 구현해 주세요.
 
