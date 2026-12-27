@@ -343,8 +343,30 @@ VS Code에서 실습 프로젝트 루트를 엽니다. Copilot Chat에서 사용
 
 먼저 `.github/copilot-instructions.md`가 프로젝트 루트 기준 정확한 위치에 있는지 확인합니다. VS Code의 **Chat: Open Customizations**에서 Instructions 항목을 확인할 수 있습니다. 프로젝트 공통 지침이 새 대화에서도 적용되는지 간단한 요청으로 점검합니다.
 
+
+Customizations 열기
+VS Code에서 Ctrl + Shift + P를 누릅니다.
+Chat: Open Customizations를 검색합니다.
+해당 명령을 실행합니다.
 <img width="1620" height="282" alt="image" src="https://github.com/user-attachments/assets/97521c87-9a77-4ff4-b00e-7323a97bce95" />
 
+Prompt를 Skill로 변환
+Customizations 화면에서 Migrations 항목을 찾습니다.
+Convert Prompt to Skills 항목을 엽니다.
+다음 Prompt 파일을 선택합니다.
+create-prd.prompt.md
+generate-tasks.prompt.md
+process-task-list.prompt.md
+Migrate를 실행합니다.
+
+
+
+### GitHub Copilot Chat 준비
+VS Code를 실행합니다.
+Extensions에서 GitHub Copilot 및 GitHub Copilot Chat 확장을 설치하거나 활성화합니다.
+GitHub 계정으로 로그인합니다.
+Copilot Chat을 엽니다.
+Agent 모드를 선택합니다.
 
 그다음 GitHub Copilot Chat을 엽니다.
 
