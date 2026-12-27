@@ -106,6 +106,7 @@ specify --help
 ### 2.2 Next.js 프로젝트 생성
 
 앞선 실습에서 프로젝트를 생성하지 않았다면 실행한다.
+C:\SDD\speckit 폴더를 생성하고 이동한다.
 
 ```powershell
 npx create-next-app@latest todolist-app --typescript --eslint --tailwind --app --disable-git
@@ -124,7 +125,7 @@ npx create-next-app@latest todolist-app --typescript --eslint --tailwind --app -
 ### 2.3 프로젝트 열기
 
 ```powershell
-cd C:\todolist-app
+cd C:\SDD\speckit\todolist-app
 code .
 Get-Location
 ```
