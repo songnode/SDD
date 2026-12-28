@@ -569,7 +569,7 @@ disable-model-invocation: true
 
 #### Step 5. Copilot에서 Agent Skills 활성화 여부 확인
 
-일반적으로 VS Code의 Agent Skills 기능은 기본 활성화되어 있습니다. 인식되지 않는 경우 Workspace 설정 파일인 `.vscode/settings.json`에 다음 설정이 있는지 확인할 수 있습니다.
+일반적으로 VS Code의 Agent Skills 기능은 기본 활성화되어 있습니다. Agent Skills가 정상적으로 인식되지 않는 경우 Workspace 설정 파일인 `.vscode/settings.json`에 다음 설정이 있는지 확인합니다.
 
 ```json
 {
@@ -577,7 +577,79 @@ disable-model-invocation: true
 }
 ```
 
-`.vscode/settings.json` 파일이 이미 있다면 기존 설정을 삭제하지 말고 해당 항목만 추가하거나 값을 확인합니다. JSON 파일이므로 항목 사이의 쉼표도 확인합니다.
+**① `.vscode/settings.json` 파일 존재 여부 확인**
+
+VS Code의 프로젝트 탐색기(EXPLORER)에서 프로젝트 루트 디렉터리에 `.vscode` 폴더가 있는지 확인합니다.
+
+```text
+todolist-app/
+├── .github/
+│   └── copilot-instructions.md
+├── .vscode/
+│   └── settings.json
+├── src/
+├── package.json
+└── README.md
+```
+
+**② `.vscode/settings.json` 파일이 이미 있는 경우**
+
+`.vscode/settings.json` 파일을 열고 다음 항목이 있는지 확인합니다.
+
+- `"chat.useAgentSkills": true` 항목이 있으면 별도 작업이 필요하지 않습니다.
+- 해당 항목이 없다면 기존 설정을 삭제하지 말고 항목만 추가합니다.
+- 이미 `settings.json`에 다른 설정이 있다면 JSON 문법에 맞게 쉼표(,)를 추가합니다.
+
+예시:
+
+```json
+{
+  "editor.formatOnSave": true,
+  "chat.useAgentSkills": true
+}
+```
+
+**③ `.vscode/settings.json` 파일이 없는 경우**
+
+파일이 존재하지 않는다면 VS Code에서 직접 생성합니다.
+
+1. VS Code 왼쪽 탐색기(EXPLORER)에서 프로젝트 루트 디렉터리를 마우스 오른쪽 버튼으로 클릭합니다.
+2. `New Folder`를 선택하고 폴더 이름을 `.vscode`로 입력합니다.
+3. 생성한 `.vscode` 폴더를 마우스 오른쪽 버튼으로 클릭합니다.
+4. `New File`을 선택하고 파일 이름을 `settings.json`으로 입력합니다.
+5. 생성한 파일에 다음 내용을 입력하고 저장합니다.
+
+```json
+{
+  "chat.useAgentSkills": true
+}
+```
+
+**④ 최종 프로젝트 구조 확인**
+
+설정이 완료되면 다음과 같은 구조가 됩니다.
+
+```text
+todolist-app/
+├── .github/
+│   └── copilot-instructions.md
+├── .vscode/
+│   └── settings.json
+├── src/
+├── package.json
+└── README.md
+```
+
+**⑤ Agent Skills 활성화 확인**
+
+설정 파일을 저장한 후 VS Code에서 GitHub Copilot Chat을 열고 Agent Skills가 정상적으로 인식되는지 확인합니다.
+
+> **참고 사항**
+> - `.vscode/settings.json`은 현재 프로젝트(Workspace)에 적용되는 VS Code 설정 파일입니다.
+> - 기존 설정이 있다면 덮어쓰지 말고 필요한 항목만 추가합니다.
+> - JSON 파일은 주석을 지원하지 않으므로 설정 항목 사이의 쉼표와 중괄호를 확인합니다.
+> - 해당 파일을 Git에 커밋하면 팀원들도 동일한 Workspace 설정을 공유할 수 있습니다.
+
 
 #### Step 6. 새 Copilot Chat 세션에서 명령어 확인
 
