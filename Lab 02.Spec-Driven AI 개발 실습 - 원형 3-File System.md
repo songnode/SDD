@@ -1132,7 +1132,6 @@ Subtask 생성 후에는 사용자에게 최종 검토와 승인을 요청합니
 GitHub Copilot Chat에서 다음 명령을 실행합니다.
 ```powershell
 /generate-tasks
-```
 
 PRD 파일:
 tasks/prd-todo-list.md
@@ -1146,7 +1145,7 @@ Parent Task의 목적과 범위만 정리해줘.
 
 Parent Task 목록을 보여준 다음
 내가 Go라고 응답할 때까지 기다려줘.
-
+```
 
 AI가 생성하는 Parent Task의 예시는 다음과 같습니다.
 # Tasks: Todo List
@@ -1187,6 +1186,7 @@ AI가 생성하는 Parent Task의 예시는 다음과 같습니다.
 수정할 사항이 있다면 AI에게 수정 요청을 합니다.
 
 Parent Task가 적절하다면 다음과 같이 응답합니다.
+```
 Go
 
 Parent Task 구성이 적절해.
@@ -1196,6 +1196,7 @@ Subtask로 세분화해줘.
 
 각 Subtask는 작은 구현 단위로 작성하고,
 관련 파일과 테스트 방법도 고려해줘.
+```
 
 
 ### 6.5 Subtask 생성
