@@ -1012,8 +1012,10 @@ Parent Task를 생성한 후 사용자에게 보여줍니다.
 
 다음 문구로 사용자에게 확인을 요청합니다.
 
-"I have generated the high-level tasks based on your requirements.
-Ready to generate the sub-tasks? Respond with 'Go' to proceed."
+"
+요구사항을 바탕으로 상위 수준의 작업(Parent Task) 목록을 생성했습니다.
+하위 작업(Subtask)을 생성할 준비가 되었습니다.
+계속 진행하려면 'Go'라고 입력해 주세요."
 
 사용자가 승인하기 전까지 Subtask를 생성하지 않습니다.
 
