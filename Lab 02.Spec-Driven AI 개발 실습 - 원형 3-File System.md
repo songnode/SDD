@@ -350,6 +350,10 @@ project-root/
 
 `tasks/`는 실제 생성되는 PRD와 Task List를 저장하는 디렉터리입니다.
 ### 4.2 폴더와 파일 생성
+
+https://github.com/ThomasRohde/ai-dev-tasks
+와 동일한 폴더 구조로 생성합니다.
+
 PowerShell에서 프로젝트 루트 기준으로 실행합니다.
 ```powershell
 New-Item -ItemType Directory -Force .github/prompts
