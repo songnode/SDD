@@ -235,6 +235,10 @@ npx create-next-app@latest todolist-app --typescript --eslint --tailwind --app -
 | `--app` | Next.js App Router 사용 |
 | `--disable-git` | 프로젝트 생성 시 Git 저장소를 자동 초기화하지 않음 |
 
+
+<img width="937" height="668" alt="image" src="https://github.com/user-attachments/assets/27299708-648b-4195-8d70-3a92a088bb0d" />
+
+
 ### 3.4 프로젝트 생성 질문에 답하기
 
 프로젝트 생성 중 추가 설정을 묻는 질문이 나타나면 아래와 같이 선택합니다.
