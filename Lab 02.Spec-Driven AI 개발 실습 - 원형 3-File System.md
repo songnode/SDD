@@ -1510,7 +1510,6 @@ Parent Task도 완료 처리합니다.
 GitHub Copilot Chat에서 다음 명령을 실행합니다.
 ```powershell
 /process-task-list
-```
 
 PRD 파일:
 tasks/prd-todo-list.md
@@ -1522,6 +1521,7 @@ tasks/tasks-todo-list.md
 
 한 번에 하나의 Subtask만 수행하고
 구현 후에는 반드시 검토를 요청해줘.
+```
 
 
 AI는 다음 과정을 수행해야 합니다.
