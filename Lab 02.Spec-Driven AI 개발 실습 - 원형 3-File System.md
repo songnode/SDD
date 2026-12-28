@@ -188,7 +188,6 @@ node -v
 npm -v
 ```
 
-
 Next.js 프로젝트의 패키지 구성을 확인합니다.
 ```powershell
 npm ls next react react-dom typescript
@@ -211,21 +210,72 @@ npm ls next react react-dom typescript
 실제 프로젝트의 package.json에 존재하는 스크립트만 사용해야 합니다.
 주의: 기존 프로젝트에 이미 패키지가 설치되어 있다면 무조건 npm install을 다시 실행하거나 패키지 버전을 변경하지 않습니다. 현재 환경을 먼저 확인합니다.
 
-### 3.3 개발 서버 실행
-프로젝트에 dev 스크립트가 있는지 확인한 후 실행합니다.
+### 3.3 프로젝트 생성
+
+1. VS Code를 실행합니다.
+2. 터미널을 엽니다.
+   - 단축키: `Ctrl + J`
+   - 메뉴: **Terminal → New Terminal**
+3. 프로젝트를 생성할 상위 폴더로 이동합니다.
+4. 다음 명령을 실행합니다.
+
+```powershell
+npx create-next-app@latest todolist-app --typescript --eslint --tailwind --app --disable-git
+```
+
+명령어의 주요 옵션은 다음과 같습니다.
+
+| 옵션 | 의미 |
+|---|---|
+| `create-next-app@latest` | 최신 create-next-app 실행 |
+| `todolist-app` | 생성할 프로젝트 폴더 이름 |
+| `--typescript` | TypeScript 사용 |
+| `--eslint` | ESLint 설정 포함 |
+| `--tailwind` | Tailwind CSS 설정 포함 |
+| `--app` | Next.js App Router 사용 |
+| `--disable-git` | 프로젝트 생성 시 Git 저장소를 자동 초기화하지 않음 |
+
+### 3.4 프로젝트 생성 질문에 답하기
+
+프로젝트 생성 중 추가 설정을 묻는 질문이 나타나면 아래와 같이 선택합니다.
+
+| 질문 | 선택 |
+|---|---|
+| Would you like to use React Compiler? | **Yes** |
+| Would you like your code inside a `src/` directory? | **No** |
+| Would you like to customize the import alias (`@/*` by default)? | **No** |
+
+선택 방법은 화면에 표시된 안내를 따릅니다. 일반적으로 방향키 또는 Tab 키로 선택하고 Enter 키로 확정합니다.
+
+### 3.5 프로젝트 폴더 열기
+
+프로젝트 생성이 완료되면 VS Code에서 `todolist-app` 폴더를 엽니다.
+
+- 메뉴: **File → Open Folder**
+- 폴더: `todolist-app`
+
+터미널의 현재 경로도 `todolist-app`인지 확인합니다.
+
+```powershell
+Get-Location
+```
+
+### 3.6 Next.js 개발 서버 실행
+
+터미널에서 다음 명령을 실행합니다.
+
 ```powershell
 npm run dev
 ```
 
+정상적으로 실행되면 터미널에 로컬 접속 주소가 표시됩니다. 기본 주소는 다음과 같습니다.
 
-브라우저에서 다음 주소에 접속합니다.
-```powershell
+```text
 http://localhost:3000
 ```
-
-
 기존 프로젝트가 정상적으로 실행되는지 확인합니다.
-### 3.4 Git 상태 확인
+
+### 3.7 Git 상태 확인
 먼저 Git 저장소인지 확인합니다.
 ```powershell
 git status
