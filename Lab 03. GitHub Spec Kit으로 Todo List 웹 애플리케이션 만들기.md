@@ -167,6 +167,11 @@ Get-ChildItem .github\prompts
 specify init .
 ```
 
+specify-cli 가 미설치 시 :
+```
+uv tool install specify-cli
+```
+
 안내에 따라 AI Assistant는 `copilot`, Script Type은 `ps`를 선택한다. 초기화 화면과 선택지는 Spec Kit 버전에 따라 달라질 수 있으므로 실제 화면의 안내를 따른다.
 
 ### 2.6 Git 기준선 확인
