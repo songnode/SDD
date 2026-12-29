@@ -991,7 +991,6 @@ $openspec-propose
 
 **실습 프롬프트**
 
-```text
 ### 실습 프롬프트
 
 ```text
