@@ -1177,23 +1177,6 @@ Delta Spec의 변경 사항이 기존 기준 명세에 반영됨
 
 이후 구현과 검증을 마치고 Archive를 수행하면 Delta Spec의 변경 사항이 기존 기준 명세에 병합됩니다.
 
-GitHub+1
-
-#### 4. 전체 실습 흐름
-
-| 단계 | 명령어 | 주요 결과 |
-|---|---|---|
-| 1. 탐색 | `/openspec-explore` | 요구사항 및 구현 방향 검토 |
-| 2. 제안 | `/openspec-propose` | Proposal, Delta Spec, Design, Tasks 작성 |
-| 3. 검토 | 변경 문서 검토 | 요구사항과 설계 확정 |
-| 4. 구현 | `/openspec-apply` | 코드 구현 및 테스트 |
-| 5. 완료 | `/openspec-archive` | Delta Spec을 기준 명세에 반영 |
-
-명령어 표기는 에이전트와 OpenSpec 버전에 따라 달라질 수 있습니다.
-
-**참고 자료:** OpenSpec 공식 Spec-driven 문서 · OpenSpec Concepts
-
----
 
 Proposal 단계에서는 기존 기준 명세를 수정하지 않습니다. 변경 사항을 Delta Spec으로 별도 작성하고, 구현과 검증이 완료된 후 Archive 단계에서 기존 기준 명세에 반영합니다.
 
