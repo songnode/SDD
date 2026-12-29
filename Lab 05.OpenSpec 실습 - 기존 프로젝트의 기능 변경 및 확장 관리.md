@@ -741,7 +741,7 @@ OpenSpec에는 실행 위치가 다른 두 종류의 명령어가 있습니다.
 | 구분 | 실행 위치 | 예시 |
 |---|---|---|
 | CLI 명령어 | 터미널 | `openspec init` |
-| AI 명령어 | AI Agent 채팅창 | `/opsx:propose` |
+| AI 명령어 | AI Agent 채팅창 | `/openspec-propose` |
 
 Codex에서는 OpenSpec이 설치한 Skill에 따라 `$openspec-propose` 형태를 사용할 수 있습니다.
 
@@ -1201,9 +1201,9 @@ Delta Spec은 기존 기준 명세에서 변경되는 부분만 표현하는 방
 
 ### 8.2 변경 Spec 작성
 
-기본 OPSX 워크플로에서는 `/opsx:propose`가 Proposal과 관련 계획 산출물을 함께 작성합니다.
+`/openspec-propose`가 Proposal과 관련 계획 산출물을 함께 작성합니다.
 
-따라서 별도의 `/opsx:spec` 명령이 반드시 필요한 것은 아닙니다.
+따라서 별도의 `/openspec-propose` 명령이 반드시 필요한 것은 아닙니다.
 
 생성된 변경 문서 중 `specs/`에 해당하는 내용을 확인하고 부족한 부분을 보완합니다.
 
