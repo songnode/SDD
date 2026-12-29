@@ -997,29 +997,33 @@ npx vitest run 경로\to\test-file.test.tsx
 
 ### 11.6 Playwright 실행
 
-브라우저 바이너리가 설치되지 않았다면 설치한다.
+브라우저 바이너리가 설치되지 않았다면 설치합니다.
 
 ```powershell
 npx playwright install
 ```
 
-E2E 테스트를 실행한다.
+E2E 테스트를 실행합니다.
 
 ```powershell
 npx playwright test
 ```
 
-리포트를 확인한다.
+테스트 실행이 완료되면 리포트를 확인합니다.
 
 ```powershell
 npx playwright show-report
 ```
-리포트가 생성되지 않을 경우에
-1) HTML 리포트 생성 설정
-프로젝트 루트에 있는 playwright.config.ts 파일을 엽니다.
 
-다음과 같이 reporter 설정이 되어 있는지 확인합니다.
-```
+리포트가 생성되지 않을 경우 다음 두 가지 방법으로 해결할 수 있습니다.
+
+#### 1) HTML 리포트 생성 설정
+
+프로젝트 루트에 있는 `playwright.config.ts` 파일을 엽니다.
+
+다음과 같이 `reporter` 설정이 되어 있는지 확인합니다.
+
+```typescript
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
@@ -1033,24 +1037,32 @@ export default defineConfig({
   ],
 });
 ```
-핵심은 다음 설정입니다.
-```
+
+핵심은 다음과 같이 HTML 리포트를 생성하도록 설정하는 것입니다.
+
+```typescript
 reporter: 'html'
 ```
-or
-2) 설정 파일을 수정하지 않고도 HTML 리포트를 생성 방법
-① HTML 리포트 생성
-```
+
+#### 2) 설정 파일을 수정하지 않고 HTML 리포트 생성하기
+
+`playwright.config.ts` 파일을 수정하지 않고도 명령어 옵션을 사용하여 HTML 리포트를 생성할 수 있습니다.
+
+**① HTML 리포트 생성**
+
+```powershell
 npx playwright test --reporter=html
 ```
 
-② 리포트 폴더 생성 확인
-```
+**② 리포트 폴더 생성 확인**
+
+```powershell
 dir playwright-report
 ```
 
 정상적으로 생성되었다면 다음과 같은 구조가 나타납니다.
-```
+
+```text
 프로젝트/
 ├── playwright-report/
 │   ├── index.html
@@ -1060,10 +1072,15 @@ dir playwright-report
 ├── playwright.config.ts
 └── package.json
 ```
-③ HTML 리포트 실행
-```
+
+**③ HTML 리포트 실행**
+
+```powershell
 npx playwright show-report
 ```
+
+브라우저가 자동으로 실행되면서 Playwright 테스트 결과를 HTML 리포트 형태로 확인할 수 있습니다.
+
 
 
 ### 11.7 수동 테스트
