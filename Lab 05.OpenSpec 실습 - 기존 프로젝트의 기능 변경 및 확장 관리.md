@@ -978,7 +978,7 @@ Todo를 관리할 때 마감일과 우선순위를 설정할 수 있으면 좋�
 AI Agent 채팅창에서 다음 명령어를 실행합니다.
 
 ```text
-/opsx:propose add-due-date-priority
+/openspec-propose add-due-date-priority
 ```
 
 Codex에서는 설치된 Skill에 따라 다음과 같이 실행할 수 있습니다.
