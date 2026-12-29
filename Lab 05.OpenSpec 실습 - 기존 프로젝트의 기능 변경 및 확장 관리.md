@@ -940,7 +940,7 @@ openspec/
 사용자의 새로운 요구사항은 다음과 같습니다.
 
 ```text
-/openspce-explore
+/openspec-explore
 
 Todo를 관리할 때 마감일과 우선순위를 설정할 수 있으면 좋겠습니다.
 
