@@ -132,6 +132,15 @@ Get-Location
 
 위 경로는 예시다. 실제 프로젝트를 생성한 위치에 맞게 이동한다. 현재 위치가 `todolist-app` 프로젝트 폴더인지 확인한다.
 
+**실습 원칙**
+
+- 새 Next.js 프로젝트라면 Todo List 기능은 아직 없는 상태입니다.
+- 기존 Todo 프로젝트라면 현재 기능과 테스트를 먼저 확인합니다.
+- 이번 실습에서는 Todo List의 전체 기능을 명세하고 구현합니다.
+- 기존 코드가 있다면 AI에게 먼저 분석시키고 재사용합니다. 확인하지 않은 코드를 임의로 새로 작성하지 않습니다.
+
+---
+
 ### 2.4 기존 애플리케이션 상태 확인
 
 새로 생성한 Next.js 프로젝트에는 기본 시작 화면만 존재한다. 따라서 할 일 추가, 완료 처리, 삭제 기능이 이미 구현되어 있다고 가정하면 안 된다.
@@ -155,6 +164,126 @@ Ctrl + C
 
 ### 2.5 Spec Kit 초기화 확인
 
+사전 준비 Lab에서 이미 초기화했다면 다시 실행하지 않습니다.
+
+```powershell
+Get-ChildItem .github\prompts
+```
+
+초기화되지 않은 경우 프로젝트 루트에서 실행합니다.
+
+```powershell
+specify init .
+```
+
+**specify-cli가 미설치된 경우**
+
+```powershell
+uv tool install specify-cli
+```
+
+안내에 따라 AI Assistant는 `copilot`, Script Type은 `ps`를 선택합니다. 초기화 화면과 선택지는 Spec Kit 버전에 따라 달라질 수 있으므로 실제 화면의 안내를 따릅니다.
+
+#### GitHub Copilot과 OpenAI Codex 함께 설치하기
+
+GitHub Spec Kit의 `specify init`을 사용할 때 하나의 프로젝트 폴더에 GitHub Copilot과 OpenAI Codex를 함께 설치할 수 있습니다.
+
+**① Copilot 초기 설치**
+
+```powershell
+specify init . --integration copilot
+```
+
+**② Codex 추가 설치**
+
+```powershell
+specify integration install codex --force
+```
+
+#### 설치 후 폴더 구조
+
+```text
+my-project/
+│
+├── .specify/
+│   ├── memory/
+│   │   └── constitution.md
+│   ├── templates/
+│   └── integration.json
+│
+├── .github/
+│   └── skills/
+│       └── speckit-*/
+│
+├── .agents/
+│   └── skills/
+│       └── speckit-*/
+│
+├── src/
+├── index.html
+└── README.md
+```
+
+- `.github/skills/`: Copilot용
+- `.agents/skills/`: Codex용
+- `.specify/`: 공통 SDD 명세 및 템플릿
+
+#### 두 AI 에이전트의 SDD 명령어 비교
+
+두 에이전트는 동일한 SDD 작업 절차를 수행하지만 명령어 호출 방식이 다릅니다.
+
+| SDD 작업 단계 | GitHub Copilot | OpenAI Codex |
+|---|---|---|
+| 요구사항 명세 | `/speckit-specify` | `$speckit-specify` |
+| 기술 설계 | `/speckit-plan` | `$speckit-plan` |
+| 작업 분해 | `/speckit-tasks` | `$speckit-tasks` |
+| 구현 | `/speckit-implement` | `$speckit-implement` |
+
+실제 호출 형식은 각 에이전트에 설치된 스킬과 버전에 따라 확인합니다.
+
+예를 들어 다음과 같은 방식으로 활용할 수 있습니다.
+
+1. GitHub Copilot으로 프로젝트 요구사항을 작성합니다.
+2. Codex로 기술 설계 및 구현 계획을 검토합니다.
+3. GitHub Copilot 또는 Codex로 작업을 구현합니다.
+4. 다른 에이전트를 활용하여 코드와 구현 결과를 검토합니다.
+
+#### 2.5.1 다중 에이전트 사용 시 주의사항
+
+두 에이전트가 같은 프로젝트를 공유할 수 있지만 몇 가지 주의사항이 있습니다.
+
+- **기본 활성화 에이전트:** Codex를 추가 설치해도 기존 Copilot이 자동으로 기본 에이전트에서 교체되지는 않습니다.
+- **공통 명세 공유:** 두 에이전트가 동일한 `specs/` 폴더와 프로젝트 소스코드를 활용할 수 있습니다.
+- **확장 기능 관리:** Spec Kit의 Extension과 Preset은 기본 활성화된 에이전트에 맞춰 등록됩니다. 다른 에이전트에서도 사용하려면 해당 에이전트를 활성화하고 관련 항목을 등록해야 합니다.
+- **동시 수정 주의:** 두 에이전트가 동일한 파일을 동시에 수정하면 코드 충돌이나 명세 불일치가 발생할 수 있으므로 작업 단위를 구분하는 것이 좋습니다.
+- **변경 사항 확인:** 에이전트를 전환하거나 작업을 마친 후 Git diff를 통해 변경 사항을 확인하는 것이 좋습니다.
+
+필요한 경우 다음 명령어로 기본 에이전트를 전환할 수 있습니다.
+
+```powershell
+# GitHub Copilot 활성화
+specify integration use copilot
+
+# OpenAI Codex 활성화
+specify integration use codex
+```
+
+#### 핵심 정리
+
+Spec Kit은 하나의 프로젝트에서 여러 AI 코딩 에이전트를 활용할 수 있도록 지원합니다.
+
+GitHub Copilot과 OpenAI Codex를 함께 설치하면 다음과 같은 개발 환경을 구성할 수 있습니다.
+
+- 하나의 프로젝트 폴더에서 두 AI 에이전트 사용
+- 동일한 SDD 명세와 프로젝트 소스코드 공유
+- Copilot과 Codex를 번갈아 활용한 개발 및 코드 검토
+- AI 에이전트 간 역할 분담을 통한 개발 생산성 향상
+
+
+
+
+### 2.5 Spec Kit 초기화 확인
+
 사전 준비 Lab에서 이미 초기화했다면 다시 실행하지 않는다.
 
 ```powershell
@@ -173,6 +302,121 @@ uv tool install specify-cli
 ```
 
 안내에 따라 AI Assistant는 `copilot`, Script Type은 `ps`를 선택한다. 초기화 화면과 선택지는 Spec Kit 버전에 따라 달라질 수 있으므로 실제 화면의 안내를 따른다.
+
+GitHub Spec Kit의 specify init을 사용할 때 하나의 프로젝트 폴더에 GitHub Copilot과 OpenAI Codex를 함께 설치할 수 있습니다.
+① Copilot 초기 설치
+```
+specify init . --integration copilot
+```
+② Codex 추가 설치
+```
+specify integration install codex --force
+```
+설치 후 폴더 구조
+my-project/
+│
+├── .specify/
+│   ├── memory/
+│   │   └── constitution.md
+│   ├── templates/
+│   └── integration.json
+│
+├── .github/
+│   └── skills/
+│       └── speckit-*/
+│
+├── .agents/
+│   └── skills/
+│       └── speckit-*/
+│
+├── src/
+├── index.html
+└── README.md
+
+- .github/skills/: Copilot용
+- .agents/skills/: Codex용
+- .specify/: 공통 SDD 명세 및 템플릿
+
+두 에이전트는 동일한 SDD 작업 절차를 수행하지만 명령어 호출 방식이 다릅니다.
+
+SDD 작업 단계
+
+GitHub Copilot
+
+OpenAI Codex
+
+요구사항 명세
+
+/speckit-specify
+
+$speckit-specify
+
+기술 설계
+
+/speckit-plan
+
+$speckit-plan
+
+작업 분해
+
+/speckit-tasks
+
+$speckit-tasks
+
+구현
+
+/speckit-implement
+
+$speckit-implement
+
+실제 호출 형식은 각 에이전트에 설치된 스킬과 버전에 따라 확인합니다.
+
+예를 들어 다음과 같은 방식으로 활용할 수 있습니다.
+
+GitHub Copilot으로 프로젝트 요구사항을 작성합니다.
+
+Codex로 기술 설계 및 구현 계획을 검토합니다.
+
+GitHub Copilot 또는 Codex로 작업을 구현합니다.
+
+다른 에이전트를 활용하여 코드와 구현 결과를 검토합니다.
+
+2.5.8 다중 에이전트 사용 시 주의사항
+
+두 에이전트가 같은 프로젝트를 공유할 수 있지만 몇 가지 주의사항이 있습니다.
+
+기본 활성화 에이전트: Codex를 추가 설치해도 기존 Copilot이 자동으로 기본 에이전트에서 교체되지는 않습니다.
+
+공통 명세 공유: 두 에이전트가 동일한 specs/ 폴더와 프로젝트 소스코드를 활용할 수 있습니다.
+
+확장 기능 관리: Spec Kit의 Extension과 Preset은 기본 활성화된 에이전트에 맞춰 등록됩니다. 다른 에이전트에서도 사용하려면 해당 에이전트를 활성화하고 관련 항목을 등록해야 합니다.
+
+동시 수정 주의: 두 에이전트가 동일한 파일을 동시에 수정하면 코드 충돌이나 명세 불일치가 발생할 수 있으므로 작업 단위를 구분하는 것이 좋습니다.
+
+변경 사항 확인: 에이전트를 전환하거나 작업을 마친 후 Git diff를 통해 변경 사항을 확인하는 것이 좋습니다.
+
+필요한 경우 다음 명령어로 기본 에이전트를 전환할 수 있습니다.
+
+# GitHub Copilot 활성화
+specify integration use copilot
+
+# OpenAI Codex 활성화
+specify integration use codex
+
+핵심 정리
+
+Spec Kit은 하나의 프로젝트에서 여러 AI 코딩 에이전트를 활용할 수 있도록 지원합니다.
+
+GitHub Copilot과 OpenAI Codex를 함께 설치하면 다음과 같은 개발 환경을 구성할 수 있습니다.
+
+하나의 프로젝트 폴더에서 두 AI 에이전트 사용
+
+동일한 SDD 명세와 프로젝트 소스코드 공유
+
+Copilot과 Codex를 번갈아 활용한 개발 및 코드 검토
+
+AI 에이전트 간 역할 분담을 통한 개발 생산성 향상
+
 
 ### 2.6 Git 기준선 확인
 
