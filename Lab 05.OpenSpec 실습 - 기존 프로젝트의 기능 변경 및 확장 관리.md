@@ -299,6 +299,7 @@ openspec --version
 ```
 
 
+
 ### 4.3 기존 프로젝트에서 OpenSpec 초기화
 
 최초 개발이 완료된 Todo List 프로젝트에 OpenSpec을 도입하여 기존 프로젝트의 기능을 분석하고, 이후 발생하는 변경 사항을 명세 기반으로 관리할 수 있도록 초기화합니다.
@@ -328,7 +329,7 @@ git commit -m "Initial Todo List project"
 
 이를 통해 OpenSpec 초기화 이후 발생하는 파일 변경 사항을 기존 프로젝트 상태와 구분할 수 있습니다.
 
-#### 3) OpenSpec 초기화
+#### 3) OpenSpec 초기화 및 AI Agent 지정
 
 프로젝트 루트 디렉터리에서 다음 명령어를 실행합니다.
 
@@ -336,7 +337,79 @@ git commit -m "Initial Todo List project"
 openspec init
 ```
 
-초기화 과정에서 사용 중인 AI 코딩 에이전트를 선택하거나 관련 설정을 진행합니다.
+OpenSpec은 초기화 과정에서 대화형 도구 선택 화면(Interactive Tool Picker)을 제공합니다.
+
+이 화면에서 사용할 AI 코딩 에이전트를 선택할 수 있습니다.
+
+대표적으로 다음과 같은 AI 코딩 에이전트를 지원합니다.
+
+- GitHub Copilot
+- OpenAI Codex
+- Claude Code
+- Cursor
+- Gemini CLI
+
+선택한 AI Agent가 인식할 수 있도록 OpenSpec Skill 및 관련 연동 파일을 설치합니다.
+
+**① 대화형 방식으로 AI Agent 선택**
+
+```powershell
+openspec init
+```
+
+실행 후 표시되는 도구 선택 화면에서 사용할 AI Agent를 선택합니다.
+
+**② 명령어 옵션으로 AI Agent 직접 지정**
+
+대화형 선택 화면을 사용하지 않고 `--tools` 옵션으로 AI Agent를 직접 지정할 수도 있습니다.
+
+GitHub Copilot 지정:
+
+```powershell
+openspec init --tools github-copilot
+```
+
+OpenAI Codex 지정:
+
+```powershell
+openspec init --tools codex
+```
+
+GitHub Copilot과 OpenAI Codex 동시 지정:
+
+```powershell
+openspec init --tools github-copilot,codex
+```
+
+여러 AI Agent를 동시에 지정하면 각 도구가 인식할 수 있는 형태로 Skill 및 연동 파일을 구성합니다.
+
+**③ OpenSpec Skill 설치 위치 지정**
+
+OpenSpec은 Skill을 사용자 PC에 전역으로 설치하거나 프로젝트 내부에 설치할 수 있습니다.
+
+프로젝트 내부에 설치하려면 다음과 같이 실행합니다.
+
+```powershell
+openspec init --scope project --tools github-copilot,codex
+```
+
+사용자 PC에 전역으로 설치하려면 다음과 같이 실행합니다.
+
+```powershell
+openspec init --scope global --tools github-copilot,codex
+```
+
+두 방식의 차이는 다음과 같습니다.
+
+| 구분 | project | global |
+|---|---|---|
+| 설치 위치 | 프로젝트 내부 | 사용자 홈 디렉터리 |
+| 다른 프로젝트에서 사용 | 프로젝트별 설치 필요 | 공통으로 사용 가능 |
+| Git 관리 | 저장소에 포함 가능 | 저장소에 포함되지 않음 |
+| 팀원과 공유 | Git을 통해 공유 가능 | 각자 설치 필요 |
+| 권장 사용 | 팀 공통 환경 구성 | 개인 개발 환경 구성 |
+
+※ 일반적으로 개인 개발 환경에서는 global 방식을 사용할 수 있으며, GitHub 저장소에 Skill을 포함하여 팀원과 공유하려면 project 방식을 사용할 수 있습니다.
 
 초기화가 완료되면 다음과 같은 메시지를 확인할 수 있습니다.
 
@@ -355,9 +428,11 @@ Getting started:
 여기서 주요 메시지는 다음과 같습니다.
 
 - OpenSpec structure created: 프로젝트에 OpenSpec 디렉터리 구조가 생성되었다는 의미입니다.
-- 7 skills in ~/.agents/skills/: AI 코딩 에이전트가 사용할 7개의 Skill이 사용자 홈 디렉터리에 설치되었다는 의미입니다.
+- 7 skills in ~/.agents/skills/: AI 코딩 에이전트가 사용할 7개의 Skill이 사용자 홈 디렉터리에 전역 설치되었다는 의미입니다.
 - Config: openspec/config.yaml: OpenSpec 프로젝트 설정 파일이 생성되었다는 의미입니다.
 - /openspec-propose: 새로운 변경 작업을 시작할 때 사용하는 Skill 호출 명령어입니다.
+
+※ 7개의 Skill이 설치되었다는 메시지만으로 모든 AI Agent가 설정되었다고 판단해서는 안 됩니다. 실제로 사용할 AI Agent를 `--tools` 옵션 또는 대화형 선택 화면에서 지정해야 합니다.
 
 #### 4) OpenSpec 디렉터리 구조 확인
 
@@ -394,6 +469,8 @@ todo-list/
 - Spec Kit: `.specify/`, `specs/` 등의 디렉터리를 사용합니다.
 - OpenSpec: `openspec/` 디렉터리 아래에 `specs/`, `changes/`, `config.yaml` 등을 관리합니다.
 
+두 도구를 함께 사용하면 기존 Spec Kit 산출물을 유지하면서 OpenSpec의 변경 관리 체계를 추가할 수 있습니다.
+
 #### 5) OpenSpec Skill 설치 위치 확인
 
 OpenSpec에서 사용하는 `/openspec-propose` 등의 명령어는 일반적인 PowerShell 명령어가 아닙니다.
@@ -429,12 +506,19 @@ Skill 디렉터리는 다음과 같은 형태로 구성됩니다.
     │   └── SKILL.md
     ├── openspec-sync/
     │   └── SKILL.md
-    └── ...
+    └── openspec-archive/
+        └── SKILL.md
 ```
 
 각 Skill 디렉터리의 `SKILL.md` 파일에는 AI 에이전트가 수행해야 할 작업 절차와 지침이 정의되어 있습니다.
 
+여기서 중요한 점은 Skill 파일이 AI Agent에 작업 방법을 알려주는 지침 파일이라는 것입니다.
+
+예를 들어 `openspec-propose/SKILL.md`에는 새로운 기능을 제안할 때 필요한 변경 제안서 작성 절차가 정의되어 있습니다.
+
 #### 6) Windows PowerShell에서 Skill 확인하기
+
+OpenSpec 초기화 과정에서 설치된 Skill을 Windows PowerShell에서 직접 확인할 수 있습니다.
 
 **① 설치된 Skill 목록 확인**
 
@@ -456,32 +540,198 @@ Get-Content "$HOME\.agents\skills\openspec-propose\SKILL.md"
 
 이 파일을 열어보면 AI 에이전트가 새로운 변경 제안(Proposal)을 작성할 때 수행하는 작업 절차와 지침을 확인할 수 있습니다.
 
+**④ Skill 파일의 전체 내용 확인**
+
+```powershell
+Get-Content "$HOME\.agents\skills\openspec-propose\SKILL.md" -Raw
+```
+
+※ 위 경로는 global 방식으로 설치한 경우입니다. project 방식으로 설치했다면 프로젝트 내부의 `.agents/skills/` 디렉터리에서 확인합니다.
+
 #### 7) OpenSpec 명령어 실행 방식 이해하기
 
 OpenSpec에서 사용하는 명령어는 크게 CLI 명령어와 AI 에이전트용 Skill 호출 명령어로 구분됩니다.
 
-| 구분 | 실행 위치 | 역할 |
-|---|---|---|
-| `openspec init` | PowerShell 터미널 | OpenSpec 초기화 |
-| `openspec list` | PowerShell 터미널 | 변경 작업 목록 확인 |
-| `openspec validate` | PowerShell 터미널 | 명세 및 변경 사항 검증 |
-| `/openspec-propose` | AI 에이전트 채팅창 | 새로운 변경 제안 작성 |
-| `/openspec-apply-change` | AI 에이전트 채팅창 | 변경 사항 구현 |
-| `/openspec-archive` | AI 에이전트 채팅창 | 완료된 변경 사항 보관 |
+**① OpenSpec CLI 명령어**
+
+PowerShell이나 터미널에서 직접 실행하는 명령어입니다.
+
+| 명령어 | 역할 |
+|---|---|
+| `openspec init` | OpenSpec 초기화 |
+| `openspec list` | 변경 작업 목록 확인 |
+| `openspec show` | 변경 사항 또는 명세 확인 |
+| `openspec validate` | 명세 및 변경 사항 검증 |
+| `openspec archive` | 완료된 변경 사항 보관 |
+| `openspec update` | 설치된 OpenSpec 지침 파일 업데이트 |
+
+**② AI Agent Skill 호출 명령어**
+
+AI 코딩 에이전트의 채팅창에서 실행하는 명령어입니다.
+
+| Skill | 역할 |
+|---|---|
+| `openspec-propose` | 새로운 변경 제안 작성 |
+| `openspec-explore` | 요구사항 및 해결 방법 탐색 |
+| `openspec-apply-change` | 변경 사항 구현 |
+| `openspec-update` | 변경 사항에 맞춰 산출물 업데이트 |
+| `openspec-sync` | 변경 명세와 기본 명세 동기화 |
+| `openspec-archive` | 완료된 변경 작업 보관 |
 
 여기서 중요한 점은 CLI 명령어와 Skill 호출 명령어가 서로 다른 방식으로 동작한다는 것입니다.
 
 - CLI 명령어는 PowerShell이나 터미널에서 직접 실행합니다.
 - Skill 호출 명령어는 GitHub Copilot, OpenAI Codex 등의 AI 코딩 에이전트가 인식하고 실행합니다.
 
-AI 코딩 에이전트별 호출 방식은 다음과 같습니다.
+#### 8) GitHub Copilot과 OpenAI Codex의 Skill 호출 방식
 
-| AI 코딩 에이전트 | Skill 호출 방식 |
-|---|---|
-| GitHub Copilot | `/openspec-propose` |
-| OpenAI Codex | `$openspec-propose` 또는 Skill 목록에서 선택 |
+동일한 OpenSpec Skill이라도 사용하는 AI Agent에 따라 호출 문법이 다릅니다.
 
-※ 실제 호출 방식과 지원 여부는 사용하는 AI 코딩 에이전트 및 버전에 따라 달라질 수 있습니다.
+**① GitHub Copilot**
+
+GitHub Copilot의 채팅창에서 `/`를 입력하면 사용 가능한 명령어 또는 Skill을 확인할 수 있습니다.
+
+예를 들어 Todo List 검색 기능을 추가하려면 다음과 같이 입력합니다.
+
+```text
+/openspec-propose Todo List에 할 일 검색 기능 추가
+```
+
+**② OpenAI Codex**
+
+OpenAI Codex에서는 `$`를 사용하여 Skill을 호출합니다.
+
+```text
+$openspec-propose Todo List에 할 일 검색 기능 추가
+```
+
+또는 Codex에서 다음 명령어를 입력하여 사용 가능한 Skill 목록을 확인할 수 있습니다.
+
+```text
+/skills
+```
+
+목록에서 원하는 OpenSpec Skill을 선택하여 실행할 수도 있습니다.
+
+**③ AI Agent별 Skill 호출 방식 비교**
+
+| 작업 | GitHub Copilot | OpenAI Codex |
+|---|---|---|
+| 변경 제안 | `/openspec-propose` | `$openspec-propose` |
+| 탐색 | `/openspec-explore` | `$openspec-explore` |
+| 구현 | `/openspec-apply-change` | `$openspec-apply-change` |
+| 명세 업데이트 | `/openspec-update` | `$openspec-update` |
+| 명세 동기화 | `/openspec-sync` | `$openspec-sync` |
+| 변경 사항 보관 | `/openspec-archive` | `$openspec-archive` |
+
+※ 실제 Skill 호출 방식과 지원 여부는 사용하는 AI 코딩 에이전트 및 버전에 따라 달라질 수 있습니다. Copilot에서 Skill이 검색되지 않는 경우 IDE를 재시작하거나 `/skills reload`를 실행하여 다시 검색할 수 있습니다.
+
+#### 9) 첫 번째 변경 제안 실행
+
+OpenSpec 초기화와 Skill 설치가 완료되었다면 AI 코딩 에이전트의 채팅창에서 첫 번째 변경 제안을 요청합니다.
+
+예를 들어 Todo List 프로젝트에 검색 기능을 추가하려면 다음과 같이 입력합니다.
+
+GitHub Copilot:
+
+```text
+/openspec-propose Todo List에 할 일 검색 기능 추가
+```
+
+OpenAI Codex:
+
+```text
+$openspec-propose Todo List에 할 일 검색 기능 추가
+```
+
+AI 에이전트는 OpenSpec Skill에 정의된 지침에 따라 변경 제안서를 작성하고, 관련 명세 및 설계 문서와 작업 목록을 준비합니다.
+
+일반적으로 변경 작업은 다음과 같은 구조로 관리됩니다.
+
+```text
+openspec/
+│
+├── specs/
+│   └── ...
+│
+├── changes/
+│   └── add-todo-search/
+│       ├── proposal.md
+│       ├── tasks.md
+│       ├── design.md
+│       └── specs/
+│           └── ...
+│
+└── config.yaml
+```
+
+※ 변경 작업의 실제 파일 구성은 OpenSpec 스키마와 변경 내용에 따라 달라질 수 있습니다. 모든 변경 작업에 `design.md`가 반드시 생성되는 것은 아닙니다.
+
+이후 변경 제안 검토, 구현, 검증 및 보관 과정을 진행하면서 기존 프로젝트의 기능을 명세 기반으로 확장할 수 있습니다.
+
+#### 10) OpenSpec 초기화 및 실행 과정 정리
+
+OpenSpec은 기존 프로젝트에 초기화 명령어를 실행하는 것만으로 모든 기능이 자동 구현되는 도구가 아닙니다.
+
+OpenSpec CLI가 프로젝트 설정과 디렉터리 구조를 준비하고, AI 코딩 에이전트가 Skill에 정의된 지침을 활용하여 변경 제안, 명세 작성, 구현 및 검증 작업을 수행하는 구조입니다.
+
+전체적인 진행 과정은 다음과 같습니다.
+
+```text
+기존 Todo List 프로젝트
+        |
+        v
+Git 상태 확인 및 기준 커밋
+        |
+        v
+openspec init
+        |
+        v
+AI Agent 선택
+(Copilot / Codex 등)
+        |
+        v
+OpenSpec 디렉터리 및 설정 생성
+        |
+        v
+AI Agent용 Skill 설치
+        |
+        v
+/openspec-propose 또는
+$openspec-propose
+        |
+        v
+변경 제안 및 명세 작성
+        |
+        v
+변경 사항 구현
+        |
+        v
+테스트 및 검증
+        |
+        v
+변경 작업 보관(Archive)
+```
+
+**핵심 정리**
+
+1. OpenSpec은 특정 AI Agent에 종속되지 않습니다.
+2. `openspec init`에서 사용할 AI Agent를 선택하거나 `--tools` 옵션으로 직접 지정할 수 있습니다.
+3. Copilot과 Codex를 동시에 지정하여 동일한 OpenSpec 명세를 공유할 수 있습니다.
+4. Skill은 사용자 PC에 전역 설치하거나 프로젝트 내부에 설치할 수 있습니다.
+5. `SKILL.md`에는 AI Agent가 수행해야 할 작업 절차와 지침이 정의되어 있습니다.
+6. AI Agent는 해당 Skill을 활용하여 변경 제안부터 구현, 검증 및 보관까지의 작업을 수행합니다.
+
+따라서 OpenSpec은 AI Agent가 달라지더라도 동일한 명세와 변경 관리 체계를 유지할 수 있도록 지원하는 도구입니다.
+
+**참고 자료**
+
+- OpenSpec 공식 홈페이지: https://openspec.dev/
+- OpenSpec CLI 문서: https://openspec.dev/docs/cli
+- OpenSpec 프로젝트 설정: https://openspec.dev/docs/setup
+- OpenSpec 지원 AI 도구: https://openspec.dev/docs/supported-tools
+- OpenSpec GitHub 저장소: https://github.com/Fission-AI/OpenSpec
+
 
 
 ### 4.4 명령어 실행 위치 구분
