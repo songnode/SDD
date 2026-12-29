@@ -1387,7 +1387,7 @@ Design이 완료되면 실제 구현을 위한 작업 목록을 작성합니다.
 AI Agent 채팅창에서 다음 명령어를 실행합니다.
 
 ```text
-/opsx:apply
+/openspec-apply-change
 ```
 
 Codex에서는 설치된 Skill에 맞춰 `$openspec-apply`를 사용할 수 있습니다.
