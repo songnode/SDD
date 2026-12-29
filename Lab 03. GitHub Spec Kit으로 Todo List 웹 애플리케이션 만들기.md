@@ -328,6 +328,12 @@ AI가 생성한 문서와 코드는 자동으로 정답이 되는 것이 아니�
 
 ## 4. Step 1 — Constitution: 프로젝트 개발 원칙 수립
 
+Copilot 의 경우
+프로젝트루트/.github/copilot-instructions.md 위치
+
+codex 의 경우
+프로젝트루트  AGENTS.md   위치
+
 ### 4.1 Constitution이란?
 
 Constitution은 프로젝트 전반에서 지켜야 할 개발 원칙과 품질 기준을 정의하는 문서다.
