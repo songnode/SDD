@@ -254,64 +254,95 @@ npm error enoent Could not read package.json
 
 ## 3. 실습 단계
 
-### 1단계: Vitest 및 관련 패키지 설치
+### 1단계. Vitest 및 관련 패키지 설치
 
-Vitest와 React Testing Library를 설치합니다. 이 실습은 Vitest와 커버리지
-패키지의 버전을 `5.1.2`로 맞추고, TypeScript용 Node 타입을 24 계열로
-지정합니다.
+이번 실습에서는 **Vitest와 React Testing Library**를 사용하여 React 컴포넌트의 테스트 환경을 구성합니다.
+
+Vitest는 테스트 실행을 담당하고, React Testing Library는 실제 사용자의 관점에서 React 컴포넌트의 동작을 검증하는 역할을 합니다.
+
+먼저 프로젝트 터미널(PowerShell)에서 다음 명령어를 실행합니다.
 
 ```powershell
 npm install -D vitest@5.1.2 @vitest/coverage-v8@5.1.2 @types/node@^24 @vitejs/plugin-react vite-tsconfig-paths @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
 ```
 
-**중요한 버전 조건**
+#### 1.1. 주요 패키지 버전 조건
 
-- `vitest@5.1.2`와 `@vitest/coverage-v8@5.1.2`는 같은 버전으로 설치합니다.
-- Vitest 5.1.2의 peer dependency 조건에 맞춰 `@types/node`를 24 계열로
-  설치합니다. 기존 프로젝트에서 `@types/node@20.x`를 사용 중이라면
-  위 명령어로 업데이트합니다.
+이번 실습에서는 패키지 간 호환성을 위해 다음 버전 조건을 적용합니다.
+
+| 구분 | 버전 | 설명 |
+|---|---|---|
+| Node.js | 24 LTS | JavaScript 실행 환경 |
+| Vitest | 5.1.2 | 테스트 실행 도구 |
+| @vitest/coverage-v8 | 5.1.2 | 테스트 커버리지 측정 |
+| @types/node | 24.x | TypeScript용 Node.js 타입 정의 |
+
+**주의사항**
+
+- `vitest`와 `@vitest/coverage-v8`은 반드시 동일한 버전인 `5.1.2`로 설치합니다.
+- Vitest 5.1.2의 peer dependency 조건에 맞춰 `@types/node`는 24 계열을 사용합니다.
+- 기존 프로젝트에서 `@types/node@20.x`를 사용하고 있다면 위 설치 명령어를 통해 24 계열로 업데이트합니다.
 - Node.js 실행 환경도 Node.js 24 LTS를 사용합니다.
-- `--force` 또는 `--legacy-peer-deps` 옵션으로 충돌을 무시하지 않습니다.
+- 의존성 충돌이 발생하더라도 `--force` 또는 `--legacy-peer-deps` 옵션으로 무시하지 않습니다.
 
-설치 후 버전을 확인합니다.
+#### 1.2. 설치된 버전 확인
+
+패키지 설치가 완료되면 다음 명령어를 실행하여 설치 상태를 확인합니다.
 
 ```powershell
 node -v
 npm ls vitest @vitest/coverage-v8 @types/node
 ```
 
-Node.js는 `v24.x.x`, Vitest와 coverage 패키지는 각각 `5.1.2`,
-`@types/node`는 `24.x.x` 계열인지 확인합니다.
+**확인 기준**
 
-#### 1.1 패키지 역할
+| 확인 항목 | 정상 설치 기준 |
+|---|---|
+| Node.js | `v24.x.x` |
+| Vitest | `5.1.2` |
+| @vitest/coverage-v8 | `5.1.2` |
+| @types/node | `24.x.x` |
 
-  -----------------------------------------------------------------------
-  패키지                              역할
-  ----------------------------------- -----------------------------------
-  `vitest`                            유닛 테스트 실행
+설치된 패키지의 버전이 위 조건과 일치하는지 확인합니다.
 
-  `@vitejs/plugin-react`              React JSX 및 TSX 테스트 지원
+#### 1.3. 패키지별 역할
 
-  `vite-tsconfig-paths`               tsconfig.json의 경로 별칭 인식
+이번 실습에서 설치하는 패키지의 주요 역할은 다음과 같습니다.
 
-  `@testing-library/react`            React 컴포넌트 렌더링 및 검증
+| 패키지 | 역할 |
+|---|---|
+| `vitest` | 유닛 테스트 실행 및 테스트 결과 확인 |
+| `@vitest/coverage-v8` | V8 엔진을 활용한 테스트 커버리지 측정 |
+| `@types/node` | TypeScript에서 Node.js API의 타입 정보 제공 |
+| `@vitejs/plugin-react` | Vite 환경에서 React JSX 및 TSX 지원 |
+| `vite-tsconfig-paths` | `tsconfig.json`에 정의된 경로 별칭 인식 |
+| `@testing-library/react` | React 컴포넌트 렌더링 및 동작 검증 |
+| `@testing-library/jest-dom` | `toBeInTheDocument()` 등 DOM 검증용 매처 제공 |
+| `@testing-library/user-event` | 클릭, 입력 등 실제 사용자 동작에 가까운 이벤트 테스트 |
+| `jsdom` | 테스트 환경에서 브라우저의 DOM 환경 제공 |
 
-  `@testing-library/jest-dom`         `toBeInTheDocument()` 등의 DOM 매처
-                                      제공
+#### 1.4. 핵심 개념 정리
 
-  `@testing-library/user-event`       실제 사용자 동작에 가까운 이벤트
-                                      테스트
+이번 단계에서 사용하는 주요 도구의 관계를 이해하면 테스트 환경을 쉽게 파악할 수 있습니다.
 
-  `jsdom`                             테스트에서 브라우저 DOM 환경 제공
+- **Vitest**: 테스트 코드를 실행하고 성공 및 실패 여부를 확인합니다.
+- **React Testing Library**: 화면에 렌더링된 React 컴포넌트가 사용자 관점에서 올바르게 동작하는지 검증합니다.
+- **jest-dom**: 화면에 특정 요소가 존재하는지 등 DOM 상태를 쉽게 검증할 수 있도록 도와줍니다.
+- **user-event**: 사용자의 클릭이나 입력 동작을 테스트 코드로 재현합니다.
+- **jsdom**: 실제 브라우저 없이도 테스트에서 DOM을 사용할 수 있도록 지원합니다.
+- **Coverage V8**: 테스트가 소스 코드의 어느 부분까지 실행했는지 측정합니다.
 
-  `@vitest/coverage-v8`               V8 기반 테스트 커버리지 측정
-  -----------------------------------------------------------------------
+> **중요:** `@vitest/coverage-v8`은 Vitest와 동일한 버전으로 맞추는 것이 안전합니다. 이번 실습에서는 두 패키지를 모두 `5.1.2`로 고정합니다.
 
-> `@vitest/coverage-v8`은 Vitest와 동일한 버전으로 맞추는 것이 안전합니다.
-> 이 실습에서는 두 패키지를 모두 `5.1.2`로 고정합니다.
+**1단계 완료 기준**
 
-------------------------------------------------------------------------
+- [ ] Node.js 24 LTS 설치 확인
+- [ ] Vitest 5.1.2 설치 확인
+- [ ] Coverage V8 5.1.2 설치 확인
+- [ ] @types/node 24 계열 설치 확인
+- [ ] React Testing Library 관련 패키지 설치 확인
 
+위 항목을 모두 확인하면 Vitest 기반 테스트 환경 구성을 위한 패키지 설치가 완료됩니다.
 
 ### 2단계: Playwright 설치
 
