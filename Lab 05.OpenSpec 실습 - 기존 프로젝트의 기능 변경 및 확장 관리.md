@@ -1036,6 +1036,7 @@ $openspec-propose
 변경 제안 및 계획 문서만 작성해 주세요.
 ```
 
+
 ### Step 3. Proposal 검토
 
 AI Agent가 제안서를 작성하면 Proposal에서는 다음 사항을 확인합니다.
@@ -1048,7 +1049,7 @@ AI Agent가 제안서를 작성하면 Proposal에서는 다음 사항을 확인�
 | 데이터 변경 | 새로운 필드가 필요한가? |
 | 호환성 | 기존 데이터는 정상적으로 유지되는가? |
 
-체크리스트:
+**체크리스트**
 
 - [ ] 변경 목적이 명확한가?
 - [ ] 신규 기능이 구체적으로 정의되었는가?
@@ -1061,6 +1062,141 @@ AI Agent가 제안서를 작성하면 Proposal에서는 다음 사항을 확인�
 Proposal은 단순한 기능 요청서가 아닙니다.
 
 기존 프로젝트에서 무엇을 왜 변경할 것인지, 변경 범위가 어디까지인지 정의하는 문서입니다.
+
+#### 1. Proposal 실행 후 생성되는 문서
+
+`/openspec-propose add-due-date-priority`를 실행하면 일반적으로 다음과 같은 변경 폴더가 생성됩니다.
+
+```text
+openspec/
+├── specs/
+│   ├── todo/
+│   │   └── spec.md
+│   └── ...
+│
+└── changes/
+    └── add-due-date-priority/
+        ├── proposal.md
+        ├── design.md
+        ├── tasks.md
+        └── specs/
+            └── todo/
+                └── spec.md
+```
+
+각 문서의 역할은 다음과 같습니다.
+
+| 문서 | 역할 |
+|---|---|
+| `proposal.md` | 변경 목적, 배경, 주요 변경 사항 |
+| `design.md` | 기술적 설계 및 구현 방향 |
+| `tasks.md` | 구현해야 할 작업 목록 |
+| `specs/.../spec.md` | 기존 명세에 대한 변경 사항(Delta Spec) |
+
+#### 2. Delta Spec은 무엇인가?
+
+네, 생성됩니다.
+
+Delta Spec은 기존 기준 명세(`openspec/specs/`)를 직접 수정하지 않고, 새롭게 추가하거나 변경하거나 삭제할 요구사항만 별도로 작성한 명세입니다.
+
+Delta Spec은 세 가지 유형으로 구분됩니다.
+
+| 구분 | 의미 | Todo 예시 |
+|---|---|---|
+| ADDED | 새로운 요구사항 추가 | Todo 마감일 설정 |
+| MODIFIED | 기존 요구사항 변경 | Todo 정렬 방식 변경 |
+| REMOVED | 기존 요구사항 제거 | 기존 정렬 기능 제거 |
+
+예를 들어 다음과 같은 Delta Spec이 만들어질 수 있습니다.
+
+**파일 경로**
+
+`openspec/changes/add-due-date-priority/specs/todo/spec.md`
+
+```markdown
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: Todo 마감일 설정
+
+사용자는 Todo에 마감일을 설정할 수 있어야 한다.
+
+#### Scenario: 마감일 설정
+
+- WHEN 사용자가 Todo의 마감일을 입력하면
+- THEN 해당 Todo에 마감일이 저장되어야 한다.
+
+### Requirement: Todo 우선순위 설정
+
+사용자는 Todo의 우선순위를 설정할 수 있어야 한다.
+
+#### Scenario: 우선순위 설정
+
+- WHEN 사용자가 우선순위를 선택하면
+- THEN 선택한 우선순위가 저장되어야 한다.
+
+### Requirement: Todo 정렬
+
+사용자는 마감일과 우선순위를 기준으로
+Todo 목록을 정렬할 수 있어야 한다.
+```
+
+※ 실제 명세에서는 동일한 ADDED Requirements 제목을 중복 작성하지 않고 하나의 섹션으로 합치는 것이 좋습니다.
+
+#### 3. 기존 기준 명세는 언제 변경될까?
+
+여기가 가장 중요한 부분입니다.
+
+**Proposal 단계**
+
+```text
+openspec/specs/todo/spec.md
+기존 기준 명세
+현재 시스템의 동작을 정의
+
+변경 제안 및 Delta Spec 작성
+
+openspec/changes/add-due-date-priority/
+├── proposal.md
+├── design.md
+├── tasks.md
+└── specs/
+    └── todo/
+        └── spec.md
+변경 제안 문서
+
+구현 및 검증 완료 후 Archive
+
+openspec/specs/todo/spec.md
+업데이트된 기준 명세
+Delta Spec의 변경 사항이 기존 기준 명세에 반영됨
+```
+
+즉, Proposal 단계에서는 기존 기준 명세를 직접 변경하지 않습니다.
+
+이후 구현과 검증을 마치고 Archive를 수행하면 Delta Spec의 변경 사항이 기존 기준 명세에 병합됩니다.
+
+GitHub+1
+
+#### 4. 전체 실습 흐름
+
+| 단계 | 명령어 | 주요 결과 |
+|---|---|---|
+| 1. 탐색 | `/openspec-explore` | 요구사항 및 구현 방향 검토 |
+| 2. 제안 | `/openspec-propose` | Proposal, Delta Spec, Design, Tasks 작성 |
+| 3. 검토 | 변경 문서 검토 | 요구사항과 설계 확정 |
+| 4. 구현 | `/openspec-apply` | 코드 구현 및 테스트 |
+| 5. 완료 | `/openspec-archive` | Delta Spec을 기준 명세에 반영 |
+
+명령어 표기는 에이전트와 OpenSpec 버전에 따라 달라질 수 있습니다.
+
+**참고 자료:** OpenSpec 공식 Spec-driven 문서 · OpenSpec Concepts
+
+---
+
+Proposal 단계에서는 기존 기준 명세를 수정하지 않습니다. 변경 사항을 Delta Spec으로 별도 작성하고, 구현과 검증이 완료된 후 Archive 단계에서 기존 기준 명세에 반영합니다.
+
 
 ---
 
