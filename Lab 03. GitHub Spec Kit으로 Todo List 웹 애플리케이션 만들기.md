@@ -1014,6 +1014,57 @@ npx playwright test
 ```powershell
 npx playwright show-report
 ```
+리포트가 생성되지 않을 경우에
+1) HTML 리포트 생성 설정
+프로젝트 루트에 있는 playwright.config.ts 파일을 엽니다.
+
+다음과 같이 reporter 설정이 되어 있는지 확인합니다.
+```
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+
+  reporter: [
+    ['html', {
+      outputFolder: 'playwright-report',
+      open: 'never'
+    }]
+  ],
+});
+```
+핵심은 다음 설정입니다.
+```
+reporter: 'html'
+```
+or
+2) 설정 파일을 수정하지 않고도 HTML 리포트를 생성 방법
+① HTML 리포트 생성
+```
+npx playwright test --reporter=html
+```
+
+② 리포트 폴더 생성 확인
+```
+dir playwright-report
+```
+
+정상적으로 생성되었다면 다음과 같은 구조가 나타납니다.
+```
+프로젝트/
+├── playwright-report/
+│   ├── index.html
+│   └── data/
+├── test-results/
+├── tests/
+├── playwright.config.ts
+└── package.json
+```
+③ HTML 리포트 실행
+```
+npx playwright show-report
+```
+
 
 ### 11.7 수동 테스트
 
