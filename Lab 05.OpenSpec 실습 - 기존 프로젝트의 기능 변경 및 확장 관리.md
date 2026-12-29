@@ -1479,30 +1479,56 @@ AI가 구현을 완료했다고 보고하는 것과 실제 테스트가 통과�
 
 ---
 
+
 ## 11. 실습 7단계: 변경 사항 검증 및 Archive
 
 ### 11.1 구현 결과와 명세 비교
 
 구현이 완료되면 실제 코드가 변경 명세와 일치하는지 확인합니다.
 
-OpenSpec의 확장 워크플로를 사용하는 경우 `/opsx:verify`를 활용할 수 있습니다.
+OpenSpec 2.0에서는 `openspec-verify-change` Skill을 활용하여 구현 결과를 검증할 수 있습니다.
 
-기본 프로파일에서는 AI Agent에게 동일한 검증을 요청하거나 테스트 결과를 직접 확인할 수 있습니다.
+**검증 명령어**
+
+특정 변경 사항을 검증하려면 변경 이름을 지정합니다.
+
+```text
+/openspec-verify-change add-due-date-priority
+```
+
+OpenSpec Verify는 다음 세 가지 관점에서 구현 결과를 검증합니다.
+
+| 검증 항목 | 확인 내용 |
+|---|---|
+| Completeness (완전성) | Tasks의 모든 작업이 완료되었는가? 모든 Requirement와 Scenario가 구현되었는가? |
+| Correctness (정확성) | 실제 구현이 Spec의 요구사항과 일치하는가? 예외 상황도 처리하는가? |
+| Coherence (일관성) | Design에 정의된 설계 방향과 실제 코드 구조가 일치하는가? |
+
+검증 결과는 다음과 같이 구분하여 확인합니다.
+
+- CRITICAL: 반드시 해결해야 할 심각한 문제
+- WARNING: 추가 확인이나 개선이 필요한 문제
+- SUGGESTION: 개선을 권장하는 사항
 
 **실습 프롬프트**
 
+아래 명령어와 프롬프트를 함께 입력하여 실행합니다.
+
 ```text
+/openspec-verify-change add-due-date-priority
+
 OpenSpec 변경 명세와 실제 구현 결과를 비교해 주세요.
 
 다음 항목을 확인해 주세요.
 
 1. Proposal에 정의된 변경 사항이 구현되었는가?
 2. Delta Spec의 모든 요구사항이 구현되었는가?
-3. Design에 정의된 구조를 준수했는가?
-4. Tasks의 모든 작업이 완료되었는가?
-5. 신규 기능 테스트가 통과했는가?
-6. 기존 기능의 회귀 테스트가 통과했는가?
-7. 기존 데이터와의 호환성이 유지되는가?
+3. 각 Scenario의 동작 조건과 결과가 구현되었는가?
+4. Design에 정의된 구조를 준수했는가?
+5. Tasks의 모든 작업이 완료되었는가?
+6. 신규 기능 테스트가 통과했는가?
+7. 기존 기능의 회귀 테스트가 통과했는가?
+8. 기존 데이터와의 호환성이 유지되는가?
 
 검증 결과를 다음과 같이 구분해 주세요.
 
@@ -1518,43 +1544,93 @@ OpenSpec 변경 명세와 실제 구현 결과를 비교해 주세요.
 검증 결과만 보고해 주세요.
 ```
 
+※ `openspec-verify-change`는 확장 워크플로에 포함된 Skill입니다. 기본 프로파일에서 사용할 수 없다면 터미널에서 `openspec config profile`로 확장 워크플로를 활성화한 후 `openspec update`를 실행해야 합니다.
+
 ### 11.2 문제 수정
 
 검증 결과 문제가 발견되면 해당 내용을 수정합니다.
 
 수정 범위가 기존 변경 명세와 달라진다면 OpenSpec의 변경 문서를 먼저 업데이트합니다.
 
-기본 OPSX 프로파일에서는 다음 명령어를 사용할 수 있습니다.
+OpenSpec 2.0에서는 `openspec-update-change` Skill을 사용합니다.
+
+**실행 명령어**
 
 ```text
-/opsx:update
+/openspec-update-change add-due-date-priority
 ```
 
-변경된 설계나 요구사항에 맞춰 Proposal, Specs, Design, Tasks의 일관성을 다시 확인합니다.
+**실습 프롬프트**
 
-명세를 수정한 후에는 필요한 구현과 테스트를 다시 진행합니다.
+```text
+/openspec-update-change add-due-date-priority
+
+검증 과정에서 발견된 문제를 반영하여
+현재 변경 문서를 업데이트해 주세요.
+
+다음 항목을 확인해 주세요.
+
+1. 기존 Proposal의 변경 목적과 범위가 적절한가?
+2. Delta Spec에 누락되거나 수정해야 할 요구사항이 있는가?
+3. Design에 변경된 구현 방향이 반영되었는가?
+4. Tasks에 추가하거나 수정해야 할 작업이 있는가?
+5. 각 문서 간 내용이 서로 일치하는가?
+
+기존 변경 목적과 범위를 불필요하게 확대하지 말고,
+필요한 부분만 수정해 주세요.
+
+문서 업데이트가 완료되면 변경된 내용을 보고해 주세요.
+```
+
+변경 문서를 수정한 후에는 필요한 구현과 테스트를 다시 진행합니다.
 
 ### 11.3 Archive 수행
 
 모든 구현과 검증이 완료되면 변경 사항을 Archive합니다.
 
-AI Agent 채팅창에서 다음 명령어를 실행합니다.
+OpenSpec 2.0에서는 `openspec-archive-change` Skill을 사용합니다.
+
+**실행 명령어**
 
 ```text
-/opsx:archive
+/openspec-archive-change add-due-date-priority
 ```
 
-또는 터미널에서 다음과 같이 실행할 수 있습니다.
+**실습 프롬프트**
 
-```bash
-openspec archive add-due-date-priority
+아래 명령어와 프롬프트를 함께 입력하여 실행합니다.
+
+```text
+/openspec-archive-change add-due-date-priority
+
+add-due-date-priority 변경 사항을 Archive 해 주세요.
+
+다음 항목을 확인하고 진행해 주세요.
+
+1. Proposal, Design, Tasks 문서가 정상적으로 작성되었는가?
+2. Tasks의 모든 작업이 완료되었는가?
+3. Delta Spec의 모든 요구사항이 구현되었는가?
+4. 변경 사항에 대한 검증이 완료되었는가?
+5. Delta Spec을 기존 기준 Spec에 반영해야 하는가?
+
+위 항목을 확인한 후 다음 작업을 수행해 주세요.
+
+- Delta Spec의 변경 사항을 기존 기준 Spec에 반영해 주세요.
+- 변경 작업을 Archive 디렉터리로 이동해 주세요.
+- 기존 변경 문서와 구현 결과가 보존되도록 해 주세요.
+- Archive 완료 결과를 보고해 주세요.
+
+필수 검증 항목이 충족되지 않았다면
+Archive를 진행하지 말고 문제를 먼저 보고해 주세요.
 ```
 
 Archive는 완료된 변경을 정리하고 Delta Spec을 OpenSpec의 기준 명세에 반영하는 과정입니다.
 
-따라서 Archive 이후에는 새로운 기능이 OpenSpec의 기준 명세에도 반영되었는지 확인해야 합니다.
-
 ### 11.4 Archive 이후 확인
+
+Archive가 완료되면 변경 사항이 기준 명세에 정상적으로 반영되었는지 확인합니다.
+
+**Archive 이후 디렉터리 구조**
 
 일반적인 구조는 다음과 같습니다.
 
@@ -1572,11 +1648,13 @@ openspec/
             ├── design.md
             ├── tasks.md
             └── specs/
+                └── todo/
+                    └── spec.md
 ```
 
 ※ 실제 구조와 날짜 형식은 OpenSpec 버전 및 설정에 따라 다를 수 있습니다.
 
-확인 사항:
+**확인 사항**
 
 - [ ] 변경 작업이 Archive되었는가?
 - [ ] 변경 명세가 기준 명세에 반영되었는가?
@@ -1584,7 +1662,37 @@ openspec/
 - [ ] 실제 코드와 최신 기준 명세가 일치하는가?
 - [ ] 최종 테스트가 통과했는가?
 
----
+**학습 포인트**
+
+OpenSpec의 Verify는 구현 결과가 명세와 일치하는지 확인하는 단계이며, Update는 검증 결과에 따라 변경 문서를 수정하는 단계입니다.
+
+Archive는 구현과 검증이 완료된 변경 사항을 정리하고 Delta Spec을 기준 Spec에 반영하는 단계입니다.
+
+따라서 전체 작업 흐름은 다음과 같습니다.
+
+```text
+/openspec-apply-change add-due-date-priority
+       ↓
+/openspec-verify-change add-due-date-priority
+       ↓
+문제 발견
+       ↓
+/openspec-update-change add-due-date-priority
+       ↓
+변경 명세 수정
+       ↓
+필요한 코드 수정 및 테스트
+       ↓
+/openspec-verify-change add-due-date-priority
+       ↓
+/openspec-archive-change add-due-date-priority
+       ↓
+기준 Spec 및 Archive 결과 확인
+```
+
+※ OpenSpec 2.0에서는 기존 `/opsx:*` 명령어 대신 Skill 이름을 사용합니다. Verify는 확장 워크플로에 포함되어 있으므로 사용 전에 설치 및 활성화 여부를 확인해야 합니다.
+
+
 
 ## 12. 최종 프로젝트 디렉터리 구조
 
