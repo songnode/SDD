@@ -147,7 +147,7 @@ if (Test-Path .\package.json) {
 
 ```powershell
 Set-Location C:\sdd\3-file-system
-npx create-next-app@latest todolist-app --use-npm
+npx create-next-app@latest todolist-app --use-npm --typescript --eslint --tailwind --app --disable-git
 Set-Location C:\sdd\3-file-system\todolist-app
 ```
 
