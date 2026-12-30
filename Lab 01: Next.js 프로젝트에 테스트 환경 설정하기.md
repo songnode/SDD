@@ -693,21 +693,7 @@ export default function Counter() {
 
 #### 6.2 유닛 테스트 파일 생성
 
-테스트 파일은 프로젝트 루트의 다음 경로에 생성합니다.
 
-```text
-tests/unit/Counter.test.tsx
-```
-
-프로젝트 루트가 맞는지 먼저 확인합니다.
-
-```powershell
-Get-Location
-Test-Path .\package.json
-Test-Path .\vitest.config.ts
-```
-
-두 `Test-Path` 결과가 모두 `True`여야 합니다.
 
 새 프로젝트를 만들었다면 다음 경로로 이동합니다.
 
@@ -728,6 +714,22 @@ if (-not (Test-Path .\tests\unit\Counter.test.tsx)) {
 ```
 
 VS Code에서 `tests/unit/Counter.test.tsx`를 열고 다음 코드를 입력한 뒤 저장합니다.
+
+테스트 파일은 프로젝트 루트의 다음 경로에 생성합니다.
+
+```text
+tests/unit/Counter.test.tsx
+```
+
+프로젝트 루트가 맞는지 먼저 확인합니다.
+
+```powershell
+Get-Location
+Test-Path .\package.json
+Test-Path .\vitest.config.ts
+```
+
+두 `Test-Path` 결과가 모두 `True`여야 합니다.
 
 #### 유닛 테스트 코드 작성
 
