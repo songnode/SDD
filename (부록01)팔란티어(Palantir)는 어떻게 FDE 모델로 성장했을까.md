@@ -52,7 +52,8 @@ FDE는 고객의 요구사항을 그대로 구현하는 데 그치지 않습니�
 
 그래서 팔란티어는 엔지니어를 고객 현장에 직접 투입하는 방식을 선택했습니다.
 
-<img width="1280" height="853" alt="FDE" src="https://github.com/user-attachments/assets/305357af-2823-410a-8c60-c44df6ff9e03" />
+<img width="1481" height="1012" alt="image" src="https://github.com/user-attachments/assets/28061fc9-5f48-4c74-837d-9b4449c37bf9" />
+
 
 ### 2.2 고객 현장에서 직접 배우다
 
