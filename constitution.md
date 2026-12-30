@@ -108,7 +108,7 @@ TypeScript strict mode를 활성화하여 타입 안정성을 보장합니다.
 
 ### Mandatory Stack
 
-- **Framework**: Next.js 16.1.4 (App Router) - 이전 버전 또는 Pages Router 사용 금지
+- **Framework**: Next.js 16.5.3 (App Router) - 이전 버전 또는 Pages Router 사용 금지
 - **Language**: TypeScript 5 strict mode - JavaScript 파일 작성 금지
 - **UI Library**: React 19 - 호환되지 않는 라이브러리 사용 시 마이그레이션 필요
 - **Styling**: Tailwind CSS 4 - 인라인 스타일 또는 CSS-in-JS 지양
