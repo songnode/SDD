@@ -210,4 +210,4 @@ TypeScript strict mode를 활성화하여 타입 안정성을 보장합니다.
 
 ---
 
-**Version**: 1.1.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2026-08-20
+**Version**: 1.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
